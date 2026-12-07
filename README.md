@@ -1,5 +1,6 @@
 # Estética — SaaS de gestão para clínicas de estética
 
+[![CI](https://github.com/Allesonsoares11/estetica/actions/workflows/ci.yml/badge.svg)](https://github.com/Allesonsoares11/estetica/actions/workflows/ci.yml)
 ![Next.js](https://img.shields.io/badge/Next.js_16-000?logo=nextdotjs)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=fff)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL_17-4169E1?logo=postgresql&logoColor=fff)
@@ -58,7 +59,7 @@ de tentativas por IP e por e-mail.
 - **testes de banco com pgTAP**: RLS entre clínicas, travas por papel, congelamento de custos, automações
   e lembretes.
 
-`npm run verificar` roda typecheck, lint, Vitest, pgTAP e o build de produção.
+A CI no GitHub Actions roda typecheck, lint, Vitest, pgTAP e o build de produção a cada push.
 
 ## Arquitetura
 

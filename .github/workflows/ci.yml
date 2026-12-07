@@ -1,0 +1,35 @@
+# CI: todo push e PR roda a verificação completa: typecheck, lint, Vitest,
+# testes de banco (pgTAP, incluindo RLS) e build de produção.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/estetica
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Banco de testes (Postgres 17 + pgTAP)
+        run: docker compose up -d --build --wait
+
+      - name: Instalar dependências
+        run: npm ci --no-audit --no-fund
+
+      - name: Migrations + seed
+        run: npm run db:reset
+
+      - name: Verificar (typecheck, lint, vitest, pgTAP, build)
+        run: npm run verificar
