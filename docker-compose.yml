@@ -1,0 +1,26 @@
+# Banco local de desenvolvimento (Postgres 17 + pgTAP).
+#   docker compose up -d      -> sobe o banco em localhost:5432
+#   npm run db:reset          -> recria o banco "estetica" com migrations + seed
+services:
+  db:
+    build: ./db
+    image: estetica-postgres:17
+    container_name: estetica-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: estetica
+      TZ: UTC
+    ports:
+      - "5432:5432"
+    volumes:
+      - estetica-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d estetica"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  estetica-db:

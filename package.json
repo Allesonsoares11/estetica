@@ -1,0 +1,47 @@
+{
+  "name": "sistema",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:db": "node --env-file-if-exists=.env.local scripts/testar-banco.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:up": "docker compose up -d --build --wait",
+    "db:down": "docker compose down",
+    "db:migrate": "node --env-file-if-exists=.env.local scripts/migrar.mjs",
+    "db:seed": "node --env-file-if-exists=.env.local scripts/semear.mjs",
+    "db:reset": "node --env-file-if-exists=.env.local scripts/resetar-banco.mjs",
+    "db:types": "kysely-codegen --env-file .env.local --dialect postgres --out-file src/lib/db/tipos.ts --date-parser string --numeric-parser number --type-mapping \"{\\\"timestamptz\\\":\\\"string\\\",\\\"int8\\\":\\\"number\\\",\\\"citext\\\":\\\"string\\\",\\\"bytea\\\":\\\"Buffer\\\"}\" --include-pattern \"public.*\" --exclude-pattern public._migracoes && prettier --write src/lib/db/tipos.ts",
+    "verificar": "npm run typecheck && npm run lint && npm run test && npm run test:db && npm run build"
+  },
+  "dependencies": {
+    "kysely": "^0.29.7",
+    "lucide-react": "^1.60.0",
+    "next": "16.4.2",
+    "pg": "^8.23.1",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "^4",
+    "@types/node": "^24.19.2",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.2",
+    "kysely-codegen": "^0.20.0",
+    "prettier": "^3.9.10",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "vitest": "^5.0.5"
+  }
+}
